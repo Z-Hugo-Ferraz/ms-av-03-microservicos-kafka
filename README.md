@@ -1,6 +1,6 @@
 # MS-AV-03 — Microsserviços com Kafka
 
-Quatro microsserviços Spring Boot (`config-server`, `ticket-service`, `technical-service`, `financial-service`) que se comunicam por Kafka. O cliente abre um chamado no `ticket-service`; o chamado é encaminhado ao setor técnico ou financeiro por um tópico; o setor registra o recebimento e o atendimento por um tópico de retorno, e o `ticket-service` mantém o histórico e fecha o chamado. O [plano de implementação](PLANO_IMPLEMENTACAO.md) descreve os contratos e as decisões.
+Quatro microsserviços Spring Boot (`config-server`, `ticket-service`, `technical-service`, `financial-service`) que se comunicam por Kafka. O cliente abre um chamado no `ticket-service`; o chamado é encaminhado ao setor técnico ou financeiro por um tópico; o setor registra o recebimento e o atendimento por um tópico de retorno, e o `ticket-service` mantém o histórico e fecha o chamado.
 
 ## Arquitetura
 
@@ -148,21 +148,3 @@ Não há outbox transacional (decisão do plano):
 2. technical/financial gravam e depois publicam fora de transação: falha síncrona no envio perde `RECEBIDO`/`ATUALIZADO`.
 3. Os consumidores descartam, com log, também erros transitórios de banco.
 4. Com o Kafka fora, o POST responde 503 em cerca de 5 s (até cerca de 10 s no pior caso).
-
-## Evidências
-
-Kafka UI com os três tópicos:
-
-![Tópicos no Kafka UI](docs/kafka-ui-topicos.png)
-
-Mensagens do tópico `chamado-tecnico` (chave = id do chamado):
-
-![Mensagens de chamado-tecnico](docs/kafka-ui-mensagens.png)
-
-Swagger do ticket-service:
-
-![Swagger do ticket-service](docs/swagger-ticket.png)
-
-Histórico de um chamado (`GET /api/chamados/8/historico`), com `ABERTO`, `ENCAMINHADO`, `RECEBIDO_TECNICO`, `ATUALIZADO_TECNICO` e `FECHADO`:
-
-![Histórico do chamado](docs/historico-chamado.png)
