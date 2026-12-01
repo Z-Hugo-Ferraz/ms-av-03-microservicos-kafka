@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: ticket-service
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+---
+# Fora do perfil de teste a configuracao vem obrigatoriamente do config-server.
+spring:
+  config:
+    activate:
+      on-profile: "!test"
+    import: configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+  cloud:
+    config:
+      fail-fast: true
+      retry:
+        initial-interval: 1000
+        max-attempts: 20
+        max-interval: 5000
+        multiplier: 1.5
