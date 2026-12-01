@@ -38,6 +38,8 @@ class ConfigServerApplicationTests {
         assertThat(props.get("spring.kafka.bootstrap-servers"))
                 .isEqualTo("${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}");
         assertThat(props.get("spring.kafka.consumer.group-id")).isEqualTo(app);
+        assertThat(String.valueOf(props.get("spring.kafka.producer.properties.max.block.ms")))
+                .isEqualTo("5000");
         assertThat(props.get("spring.datasource.url"))
                 .isEqualTo("${DB_URL:jdbc:h2:file:./data/" + db + "}");
     }
