@@ -146,7 +146,7 @@ Comandos no Windows seguem a AV2 (`$env:JAVA_HOME = 'C:\Program Files\Eclipse Ad
 
 ## 6. Critérios de conclusão
 
-- Os 11 endpoints do enunciado respondem com os caminhos exatos.
+- Os 10 endpoints do enunciado (4 no ticket, 3 no technical, 3 no financial) respondem com os caminhos exatos.
 - Chamado TECNICO chega só em `chamado-tecnico`; FINANCEIRO só em `chamado-financeiro`; mensagens com apenas id, nomeCliente e descricao.
 - Consumidores persistem os 3 campos iniciais com os demais nulos; PUT preenche os demais.
 - Histórico mostra ABERTO → ENCAMINHADO → RECEBIDO → ATUALIZADO → FECHADO; status muda para FECHADO.
