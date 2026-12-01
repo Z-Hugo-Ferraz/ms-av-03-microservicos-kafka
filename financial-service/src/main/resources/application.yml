@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: financial-service
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+---
+# Importacao obrigatoria (sem optional:); nao se aplica ao perfil de teste, que desliga o config server.
+spring:
+  config:
+    activate:
+      on-profile: "!test"
+    import: configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+  cloud:
+    config:
+      fail-fast: true
+      retry:
+        initial-interval: 1000
+        max-interval: 5000
+        multiplier: 1.5
+        max-attempts: 20
