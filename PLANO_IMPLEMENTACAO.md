@@ -1,8 +1,15 @@
 # Plano de implementação — MS-AV-03: Microsserviços com Kafka
 
-Repositório local: `C:\Users\hugoc\Documents\Sensato\av3`. Base de código e arquitetura: `..\av2`.
+Repositório: `av3` (MS-AV-03). Base de código e arquitetura: AV2 (`ms-av-02-seguranca-observabilidade`).
 
-Este documento é um plano. A aplicação ainda não foi implementada. Tudo que for produzido nesta atividade fica dentro de `av3`, que será publicada em um repositório público no GitHub.
+Este documento é o plano seguido na implementação. O estado final, como rodar e as limitações estão no `README.md`. Tudo que for produzido nesta atividade fica dentro de `av3`, que será publicada em um repositório público no GitHub.
+
+Ajustes feitos durante a implementação:
+
+- `spring-retry` é necessário para o retry do config client.
+- O import do config-server fica desligado no perfil `test` (documento `on-profile: "!test"`).
+- `spring.kafka.producer.properties.max.block.ms: 5000` no config-server.
+- Actuator expõe só `health` nos 4 serviços, para os healthchecks do Compose.
 
 ## 1. Escopo e decisões fechadas
 
